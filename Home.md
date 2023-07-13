@@ -36,3 +36,43 @@ function random_string(len) {
 }
 ```
 
+Generate Code Challenge
+
+```html
+<p><a href="#" class="generate-code-verifier button">Generate Code Verifier</a></p>
+<pre class="code-verifier"></pre>
+<p><a href="#" class="generate-code-challenge button" disabled="disabled">Generate Code Challenge</a></p>
+```
+
+```js
+$(".generate-code-challenge").click(function(e){
+	$(".code-challenge").text(encodeURIComponent(generate_code_challenge($(".code-verifier").text())));
+	$("*[data-step=1]").removeAttr("disabled");
+	e.preventDefault();
+});
+```
+
+[encodeURIComponent()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/encodeURIComponent)
+
+assets\common.js
+
+```js
+function generate_code_challenge(verifier) {
+  return base64_urlencode(sha256bin(verifier));
+}
+```
+
+assets\crypto.js
+
+```js
+function sha256bin(ascii) {
+  return hex2bin(sha256(ascii));
+}
+
+function base64_urlencode(str) {
+  return btoa(str)
+            .replace(/\+/g, '-')
+            .replace(/\//g, '_')
+            .replace(/=/g, '');
+}
+```
