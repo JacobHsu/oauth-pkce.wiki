@@ -92,3 +92,29 @@ function generate_state() {
   return random_string(16);
 }
 ```
+
+## Authorize
+
+```html
+ <div class="card-footer-item"><a href="#" class="button is-primary auth-url">Authorize</a></div>
+```
+```js
+<pre class="auth-url-string"><span class="okta-url"></span>/authorize?<span class="auth-params">
+  response_type=code
+  &amp;client_id=<span class="client-id"></span>
+  &amp;redirect_uri=<span class="base-url"></span>/authorization-code-with-pkce.html
+  &amp;scope=photo+offline_access
+  &amp;state=<span class="oauth2-state"></span>
+  &amp;code_challenge=<span class="code-challenge"></span>
+  &amp;code_challenge_method=S256</span></pre>
+```
+
+
+```js
+$(".auth-url").click(function(){
+	window.location = Cookies.get("base_url")+"/auth-dialog.html?"+$(".auth-url-string .auth-params").text().replace(/\s/g,"");
+	return false;
+});
+```
+
+https://www.oauth.com/playground/auth-dialog.html?response_type=code&client_id=25i6M6-pOrF79C0yyZCvuvDJ&redirect_uri=https://www.oauth.com/playground/authorization-code-with-pkce.html&scope=photo+offline_access&state=F_kIh9dk8WZXMDu3&code_challenge=9KskW6II4LISTM6bQG5RU7Zzam3uSEXghUh1AGBMTyY&code_challenge_method=S256
