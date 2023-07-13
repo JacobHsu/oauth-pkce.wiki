@@ -98,6 +98,8 @@ function generate_state() {
 ```html
  <div class="card-footer-item"><a href="#" class="button is-primary auth-url">Authorize</a></div>
 ```
+custom backend: GET [/authorize]
+
 ```js
 <pre class="auth-url-string"><span class="okta-url"></span>/authorize?<span class="auth-params">
   response_type=code
