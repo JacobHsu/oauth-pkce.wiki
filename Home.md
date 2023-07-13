@@ -76,3 +76,19 @@ function base64_urlencode(str) {
             .replace(/=/g, '');
 }
 ```
+
+state
+
+```
+var state = generate_state();
+Cookies.set("oauth2-state", state);
+$(".oauth2-state").text(state);
+```
+
+assets\common.js
+
+```js
+function generate_state() {
+  return random_string(16);
+}
+```
